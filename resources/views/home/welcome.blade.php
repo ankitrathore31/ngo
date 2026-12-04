@@ -327,6 +327,11 @@
                 Rare Material Auction
             </a>
         </div>
+         <div class="col-md-2 mb-3">
+            <a href="{{route('home.stocknotice.show')}}" class="btn btn-success w-100">
+                Stock Notice Board
+            </a>
+        </div>
 
     </div>
 

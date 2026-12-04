@@ -825,6 +825,12 @@
                             @if (!$isStaff || $user->hasPermission('notice-list'))
                                 <li><a class="dropdown-item" href="{{ route('notice-list') }}">Notice List</a></li>
                             @endif
+                            @if (!$isStaff || $user->hasPermission('add-stock-notice'))
+                                <li><a class="dropdown-item" href="{{ route('stock-notice.create') }}">Add Stock Notice</a></li>
+                            @endif
+                            @if (!$isStaff || $user->hasPermission('add-stock-notice'))
+                                <li><a class="dropdown-item" href="{{ route('stock-notice.index') }}">Stock Notice List</a></li>
+                            @endif
                         </ul>
                     </li>
                 @endif

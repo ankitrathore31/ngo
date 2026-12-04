@@ -27,6 +27,7 @@ use App\Http\Controllers\KycController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\NOCController;
 use App\Http\Controllers\NoticeController;
+use App\Http\Controllers\StockNoticeController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ProfileController;
@@ -104,6 +105,7 @@ Route::controller(HomeControlller::class)->group(function () {
     Route::get('/true-story', 'TrueStory')->name('true.story.list');
     Route::get('/noc', 'NocIndex')->name('home.noc.index');
     Route::get('/noc-show/{id}', 'NocShow')->name('home.noc.show');
+    Route::get('/stock-notice', 'ShowStockNotice')->name('home.stocknotice.show');
 });
 
 Route::controller(CertificateController::class)->group(function () {
@@ -750,5 +752,42 @@ Route::prefix('ngo/auctions')->name('ngo.auction.')->middleware('auth')->group(f
     Route::post('/bid/{bidId}/approve',        [AuctionController::class, 'approveBid'])->name('approve.bid');
     Route::post('/bid/{bidId}/reject',         [AuctionController::class, 'rejectBid'])->name('reject.bid');
 });
+
+Route::prefix('ngo/auctions')
+    // ->name('ngo.auction.')
+    ->middleware(['auth'])
+    ->controller(StockNoticeController::class)
+    ->group(function () {
+
+        // Stock Notice List
+        Route::get('/stock-notice', 'index')
+            ->name('stock-notice.index');
+
+        // Create Stock Notice
+        Route::get('/stock-notice/create', 'create')
+            ->name('stock-notice.create');
+
+        // Store Stock Notice
+        Route::post('/stock-notice', 'store')
+            ->name('stock-notice.store');
+
+        // Edit Stock Notice
+        Route::get('/stock-notice/{stockNotice}/edit', 'edit')
+            ->name('stock-notice.edit');
+
+        // Update Stock Notice
+        Route::put('/stock-notice/{stockNotice}', 'update')
+            ->name('stock-notice.update');
+
+        // Delete Stock Notice
+        Route::delete('/stock-notice/{stockNotice}', 'destroy')
+            ->name('stock-notice.destroy');
+
+        // Toggle Status / Quantity / Rate Visibility
+        Route::patch('/stock-notice/{stockNotice}/toggle/{field}', 'toggle')
+    ->where('field', 'status|show_quantity|show_rate')
+    ->name('stock-notice.toggle');
+
+    });
 
 require __DIR__ . '/auth.php';

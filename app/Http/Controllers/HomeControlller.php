@@ -23,6 +23,7 @@ use App\Models\OrganizationMember;
 use App\Models\Project;
 use App\Models\Staff;
 use App\Models\Story;
+use App\Models\StockNotice;
 use App\Models\Training_Center;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\DB;
@@ -496,6 +497,19 @@ class HomeControlller extends Controller
     {
         $noc = NOC::findOrFail($id);
         return view('home.noc.show', compact('noc'));
+    }
+
+    public function ShowStockNotice()
+    {
+        $stockNotices = StockNotice::with('items')
+            ->where('status', 1)            // hidden notices (status = 0) are not shown
+            ->where('notice_for', 'Home')   // only notices meant for the home website
+            ->orderByDesc('notice_date')
+            ->orderByDesc('id')
+            // ->take(5)
+            ->get();
+
+        return view('home.pages.stock-notice', compact('stockNotices'));
     }
 
 }
