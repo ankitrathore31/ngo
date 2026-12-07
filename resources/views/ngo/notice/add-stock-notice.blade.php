@@ -37,7 +37,7 @@
     <div class="wrapper">
         <div class="container-fluid">
             <div class="d-flex justify-content-between align-item-center mb-3 mt-2">
-                <h5 class="mb-0">Add Stock Notice</h5>
+                <h5 class="mb-0">Add Stock </h5>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb bg-light px-3 py-2 mb-0 rounded">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Dashboard</a></li>
@@ -66,7 +66,7 @@
 
                 <div class="row">
                     <div class="col-md-3 mb-3 form-group">
-                        <label class="form-label">Notice Session <span class="text-danger">*</span></label>
+                        <label class="form-label">Stock Session <span class="text-danger">*</span></label>
                         <select name="session" class="form-control @error('session') is-invalid @enderror">
                             <option value="">Select Session</option>
                             @foreach ($sessions as $s)
@@ -79,7 +79,7 @@
                     </div>
 
                     <div class="col-md-3 mb-3 form-group">
-                        <label class="form-label">Notice Date <span class="text-danger">*</span></label>
+                        <label class="form-label">Stock Date <span class="text-danger">*</span></label>
                         <input type="text" name="date"
                             class="datepicker form-control @error('date') is-invalid @enderror"
                             value="{{ old('date', $isEdit ? $notice->notice_date->format('d/m/Y') : '') }}"
@@ -87,7 +87,7 @@
                     </div>
 
                     <div class="col-md-3 mb-3 form-group">
-                        <label class="form-label">Notice For <span class="text-danger">*</span></label>
+                        <label class="form-label">Stock For <span class="text-danger">*</span></label>
                         <select name="notice_for" class="form-control @error('notice_for') is-invalid @enderror">
                             <option value="">Select For</option>
                             @foreach (['Home', 'Member', 'Staff'] as $for)
@@ -113,7 +113,7 @@
                     <table class="table table-bordered bg-white" id="itemsTable">
                         <thead class="thead-light">
                             <tr>
-                                <th style="width:45px">#</th>
+                                <th style="width:45px">Sr.No.</th>
                                 <th style="min-width:200px">Material Name</th>
                                 <th style="width:120px">Quantity</th>
                                 <th style="width:110px">Unit</th>

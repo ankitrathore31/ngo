@@ -135,7 +135,7 @@
                             <div class="col-lg-12 mb-4">
                                 <div class="snb__card">
                                     <div class="snb__bar">
-                                        <span class="snb__date">Notice Date: {{ $notice->notice_date->format('d M Y') }}</span>
+                                        <span class="snb__date">Stock Date: {{ $notice->notice_date->format('d M Y') }}</span>
                                         {{-- <span class="snb__session">Session {{ $notice->session }}</span> --}}
                                     </div>
 
